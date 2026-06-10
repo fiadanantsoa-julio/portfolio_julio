@@ -1,0 +1,517 @@
+/* =========================================
+   CONFIGURATION GLOBALE & DÉFILEMENT FLUIDE
+   ========================================= */
+html {
+    scroll-behavior: smooth; 
+    /* AUGMENTÉ : Garde une marge de 160px en haut pour que les titres 
+       ne soient pas cachés sous le header fixe lors du défilement */
+    scroll-padding-top: 160px; 
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    /* NOUVEAU : Pousse tout le contenu vers le bas pour laisser la place au header fixe */
+    padding-top: 140px; 
+}
+
+/* =========================================
+   ANIMATIONS GLOBALES
+   ========================================= */
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeInScale {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* =========================================
+   STYLE DU HEADER (FIXÉ EN HAUT)
+   ========================================= */
+header {
+    position: fixed; /* FIXE LE HEADER */
+    top: 0;          /* Colle le header tout en haut */
+    left: 0;         /* Colle le header tout à gauche */
+    width: 100%;     /* Prend toute la largeur de l'écran */
+    z-index: 1000;   /* S'assure que le header reste TOUJOURS au-dessus des autres éléments */
+    
+    display: flex;
+    align-items: center;
+    padding: 25px 40px;
+    background-color: #2c3e50;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); /* Ombre un peu plus forte pour bien le détacher */
+    animation: slideDown 0.8s ease-out forwards; 
+    box-sizing: border-box; /* Pour que le width 100% n'inclue pas le padding en trop */
+}
+
+.boit-profil {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.boit-profil .image {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.boit-profil .image img {
+    width: 90px;
+    height: 90px;
+    border-radius: 15px;
+    border: 3px solid white;
+    object-fit: cover;
+    animation: fadeInScale 0.8s ease-out 0.3s forwards;
+    opacity: 0;
+}
+
+.boit-profil h1, 
+.boit-profil h2 {
+    margin: 0;
+    font-size: 28px;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+   MENU CENTRÉ
+   ========================================= */
+.boit-menu {
+    flex: 1; 
+    text-align: center; 
+}
+
+.boit-menu ul {
+    display: inline-flex; 
+    justify-content: center;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    gap: 40px; 
+    flex-wrap: wrap; 
+}
+
+.boit-menu li {
+    position: relative;
+}
+
+.boit-menu a {
+    text-decoration: none;
+    color: #ecf0f1;
+    font-weight: 600;
+    font-size: 18px;
+    padding: 10px 0;
+    position: relative;
+    transition: color 0.3s ease, transform 0.3s ease; 
+}
+
+.boit-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #e74c3c; 
+    transition: width 0.4s ease;
+    border-radius: 2px;
+}
+
+.boit-menu a:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.boit-menu a:hover::after {
+    width: 100%; 
+}
+
+/* =========================================
+   STYLE DE LA PRÉSENTATION (ASIDE)
+   ========================================= */
+aside {
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+aside h2.pre {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+.boit-present {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.colonne-info {
+    flex: 1;
+    background-color: #f9fbfd;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid #2c3e50;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.colonne-info h3 {
+    margin-top: 0;
+    color: #e74c3c;
+    font-size: 20px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.colonne-info p {
+    margin: 12px 0;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.colonne-info strong {
+    color: #2c3e50;
+    min-width: 140px;
+    display: inline-block;
+}
+
+.boit-competance {
+    background-color: #f9fbfd;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid #e74c3c;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.boit-competance h3 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-size: 20px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.boit-compte ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.boit-compte li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #ccc;
+    font-size: 16px;
+}
+
+.boit-compte li:last-child {
+    border-bottom: none;
+}
+
+/* =========================================
+   SECTION À PROPOS
+   ========================================= */
+.section-apropos {
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    
+    animation: fadeInScale 0.8s ease-out 0.6s forwards;
+    opacity: 0;
+}
+
+.section-apropos h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+.boit-apropos {
+    background-color: #f9fbfd;
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 5px solid #2c3e50;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.section-apropos p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #444;
+    text-align: justify;
+    margin: 0;
+}
+
+/* =========================================
+   SECTION CONTACT
+   ========================================= */
+.section-contact {
+    max-width: 900px;
+    margin: 0 auto 60px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    
+    animation: fadeInScale 0.8s ease-out 0.8s forwards;
+    opacity: 0;
+}
+
+.section-contact h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+.contact-info {
+    background-color: #f9fbfd;
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 5px solid #e74c3c;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.contact-info p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #444;
+    margin: 15px 0;
+}
+
+.contact-info strong {
+    color: #2c3e50;
+    display: inline-block;
+    min-width: 120px;
+}
+
+/* =========================================
+   RESPONSIVE (Pour les téléphones)
+   ========================================= */
+@media (max-width: 768px) {
+    body {
+        /* Sur mobile, le header s'empile et prend plus de place, 
+           donc on pousse le contenu encore plus bas */
+        padding-top: 260px; 
+    }
+    
+    html {
+        /* Marge de défilement plus grande sur mobile */
+        scroll-padding-top: 280px; 
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .boit-profil {
+        flex-direction: column;
+    }
+
+    .boit-present {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    aside, .section-apropos, .section-contact {
+        margin-left: 20px;
+        margin-right: 20px;
+        padding: 25px;
+    }
+    
+    .section-apropos p {
+        text-align: left;
+    }
+}
+/* =========================================
+   SECTION ACCUEIL (Hero Section)
+   ========================================= */
+.section-accueil {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 60px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    
+    /* Animation d'apparition */
+    animation: fadeInScale 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+}
+
+.section-accueil .greeting {
+    font-size: 20px;
+    color: #e74c3c; /* Votre couleur d'accentuation rouge */
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-accueil h1 {
+    font-size: 42px;
+    color: #2c3e50;
+    margin: 10px 0;
+    font-weight: 800;
+}
+
+.section-accueil h2 {
+    font-size: 22px;
+    color: #555;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.section-accueil .description {
+    font-size: 18px;
+    color: #666;
+    max-width: 650px;
+    margin: 0 auto 35px auto;
+    line-height: 1.6;
+}
+
+/* --- STYLE DES BOUTONS --- */
+.accueil-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 14px 35px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* Bouton principal (Fond bleu foncé) */
+.btn-primary {
+    background-color: #2c3e50;
+    color: white;
+    border: 2px solid #2c3e50;
+}
+
+.btn-primary:hover {
+    background-color: #e74c3c;
+    border-color: #e74c3c;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* Bouton secondaire (Contour seulement) */
+.btn-secondary {
+    background-color: transparent;
+    color: #2c3e50;
+    border: 2px solid #2c3e50;
+}
+
+.btn-secondary:hover {
+    background-color: #2c3e50;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(44, 62, 80, 0.2);
+}
+/* =========================================
+   ANIMATIONS JAVASCRIPT (Scroll Reveal & Typing)
+   ========================================= */
+
+/* État initial des éléments à révéler (invisibles et légèrement en bas) */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+
+/* État visible (ajouté par JavaScript) */
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Curseur clignotant pour l'effet machine à écrire */
+.cursor {
+    display: inline-block;
+    width: 3px;
+    background-color: #e74c3c;
+    animation: blink 1s infinite;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Style du lien de menu actif */
+.boit-menu a.active {
+    color: #e74c3c; /* Change la couleur en rouge */
+}
+
+.boit-menu a.active::after {
+    width: 100%; /* Garde le soulignement rouge actif */
+}
+/* =========================================
+   STYLE DE LA PHOTO DANS L'ACCUEIL
+   ========================================= */
+.accueil-photo {
+    width: 5cm;       /* Largeur demandée : 5 cm */
+    height: 6cm;      /* Hauteur demandée : 6 cm */
+    object-fit: cover; /* Empêche l'image d'être étirée ou déformée */
+    border-radius: 15px; /* Coins arrondis (comme dans le header) */
+    border: 3px solid #2c3e50; /* Bordure bleu foncé élégante */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15); /* Ombre douce pour la détacher du fond */
+    margin-bottom: 25px; /* Espace entre la photo et le texte "Bonjour, je suis" */
+    
+    /* Petite animation d'apparition en plus */
+    animation: fadeInScale 0.8s ease-out 0.4s forwards;
+    opacity: 0;
+}
+/* ======================================
+   STYLE DE LA SECTION LANGUES
+   ======================================*/
+.section-langue {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 60px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    
+    /* Animation d'apparition */
+    animation: fadeInScale 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+}
+.section-langue h2 {
+    font-size: 25px;
+    color: #1d1a1a;
+    font-weight: 400;
+    margin-bottom: 25px;
+}

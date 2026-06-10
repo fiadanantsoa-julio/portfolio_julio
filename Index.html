@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - RAZAFIMAHAROSON Julio</title>
+    <link rel="stylesheet" href="julio.css">
+</head>
+<body>
+        <!-- Le header N'A PAS d'id="accueil" ici -->
+    <header>
+        <div class="boit-profil">
+            <div class="image">
+                <img src="photo.png" alt="Photo de profil de Julio">
+                <h1>RAZAFIMAHAROSON Julio</h1> 
+            </div>
+        </div>
+        
+        <nav class="boit-menu">
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#presentation">Présentation</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <hr>
+    
+    <!-- L'ID "accueil" est UNIQUEMENT ici -->
+    <section id="accueil" class="section-accueil">
+        <div class="accueil-content">
+            <img src="photo.png" alt="Photo de profil de Julio" class="accueil-photo">
+            <p class="greeting">Bonjour, je suis</p>
+            <h1>RAZAFIMAHAROSON Julio</h1>
+            <h2>Étudiant en Génie Informatique & Développeur Web</h2>
+            <p class="description">
+                Bienvenue sur mon portfolio personnel. Je conçois des solutions numériques modernes, 
+                ergonomiques et performantes. Découvrez mon parcours et mes compétences ci-dessous.
+            </p>
+            <div class="accueil-buttons">
+                <a href="#presentation" class="btn btn-primary">Voir mon parcours</a>
+                <a href="#contact" class="btn btn-secondary">Me contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <aside id="presentation" class="reveal">
+        <section class="presentation">
+            <h2 class="pre">Présentation</h2>
+            
+            <div class="boit-present">
+                <!-- Colonne de GAUCHE : Personnel -->
+                <div class="colonne-info">
+                    <h3>Informations Personnelles</h3>
+                    <div class="boit-personnel">
+                        <p><strong>Nom :</strong> RAZAFIMAHAROSON</p>
+                        <p><strong>Prénom :</strong> Fiadanantsoa Julio</p>
+                        <p><strong>Date de naissance :</strong> 19 Décembre 2007</p>
+                        <p><strong>Lieu de naissance :</strong> Morarano Avaratra</p>
+                        <p><strong>Nationalité :</strong> Malgache</p>
+                    </div>
+                </div>
+                
+                <!-- Colonne de DROITE : Académique -->
+                <div class="colonne-info">
+                    <h3>Informations Académiques</h3>
+                    <div class="boit-information">
+                        <p><strong>Niveau :</strong> L2 (2ème année)</p>
+                        <p><strong>Filière :</strong> Génie Informatique</p>
+                        <p><strong>Langages maîtrisés :</strong> HTML, CSS, Python et JavaScript</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PARCOURS ACADÉMIQUE -->
+            <div class="boit-competance">
+                <h3>Parcours Académique</h3>
+                <div class="boit-compte">
+                    <ul>
+                        <li><strong>2025-2026 :</strong> L2 en Informatique</li>
+                        <li><strong>2023-2024 :</strong> Baccalauréat Série S</li>
+                        <li><strong>2020-2021 :</strong> BEPEC</li>
+                        <li><strong>2016-2017 :</strong> CEPE</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </aside>
+    <!-- SECTION DE LANGUES -->
+     <section id="langue" class="section-langue">
+        <h2><u>Langues:</u></h2>
+        <div class="boit-langue">
+            <strong>Anglais  </strong>Parlés/écrit<br>
+            <strong>Français   </strong>Parlés/écrit<br>
+            <strong>Malagasy   </strong>Parlés/écrit<br>
+        </div>
+     </section>
+    <!-- SECTION À PROPOS -->
+    <section id="apropos" class="section-apropos" class="section-apropos reveal">
+        <h2> <u> À propos de moi</u></h2>
+        <div class="boit-apropos">
+            <p>
+                Passionné par le développement web et les nouvelles technologies, je suis actuellement en 2ème année de Licence en Génie Informatique. 
+                Mon objectif est de concevoir des solutions numériques innovantes, ergonomiques et performantes. 
+                Rigoureux, curieux et toujours en quête d'apprentissage, je mets mes compétences en HTML, CSS, Python et JavaScript 
+                au service de projets concrets et ambitieux. Je suis convaincu que la technologie est un levier puissant pour résoudre 
+                des problèmes réels et améliorer le quotidien des utilisateurs.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION CONTACT (NOUVELLE) -->
+    <section id="contact" class="section-contact" class="section-contact reveal">
+        <h2>Contact</h2>
+        <div class="contact-info">
+            <p><strong>📧 Email :</strong> razafimaharosonfiadanantsoa@gmail.com</p>
+            <p><strong>📱 Téléphone :</strong> +261 38 20 427 63</p>
+            <p><strong>📍 Adresse :</strong> Mahajanga, Madagascar</p>
+            <p><strong>💼 LinkedIn :</strong> linkedin.com/in/julio-razafimaharoson</p>
+        </div>
+    </section>
+
+        <!-- =========================================
+         SCRIPT D'ANIMATION DU PORTFOLIO
+         ========================================= -->
+    <script>
+        // 1. EFFET MACHINE À ÉCRIRE
+        const textToType = "Étudiant en Génie Informatique & Développeur Web";
+        const typingElement = document.querySelector('.typing-text');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < textToType.length) {
+                typingElement.textContent += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 60); // Vitesse de frappe (60ms par lettre)
+            }
+        }
+        // Lancer l'effet après un court délai
+        setTimeout(typeWriter, 800);
+
+
+        // 2. APPARITION AU DÉFILEMENT (Scroll Reveal)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                // Quand l'élément entre dans l'écran
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.15 // Déclenche quand 15% de l'élément est visible
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+
+        // 3. MENU ACTIF INTELLIGENT
+        const sections = document.querySelectorAll('header, aside, section');
+        const navLinks = document.querySelectorAll('.boit-menu a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                // -180px compense la hauteur du header fixe
+                if (pageYOffset >= (sectionTop - 180)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>
